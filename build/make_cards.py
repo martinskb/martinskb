@@ -1,6 +1,7 @@
 """Gera os cartoes do README: equipamento (stack) e missoes (projetos)."""
 from html import escape
 from pathlib import Path
+from i18n import emit
 
 ROOT = Path(__file__).resolve().parent.parent
 MONO = "ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
@@ -83,4 +84,6 @@ if __name__ == "__main__":
     (out / "equipamento.svg").write_text(equipamento(), encoding="utf-8")
     for slug, dados in MISSOES.items():
         (out / f"missao-{slug}.svg").write_text(missao(*dados), encoding="utf-8")
+    for svg in [out / "equipamento.svg", *(out / f"missao-{slug}.svg" for slug in MISSOES)]:
+        emit(svg)
     print("cartoes gerados")

@@ -4,6 +4,7 @@ import os
 import sys
 from datetime import date
 from pathlib import Path
+from i18n import emit
 
 W, H = 800, 420
 MONO = "ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
@@ -210,4 +211,5 @@ if __name__ == "__main__":
     out = ROOT / "assets" / "banner.svg"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(make_banner(icons, level=level_label()), encoding="utf-8")
+    emit(out)
     print(out)

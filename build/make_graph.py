@@ -4,6 +4,7 @@ import random
 import sys
 import urllib.request
 from pathlib import Path
+from i18n import emit
 
 LOGIN = "martinskb"
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,4 +100,5 @@ if __name__ == "__main__":
             print("grafico nao atualizado:", exc)
             sys.exit(0)
     out.write_text(render(total, weeks), encoding="utf-8")
+    emit(out)
     print(out)
